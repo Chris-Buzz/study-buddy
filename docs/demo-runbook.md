@@ -1,7 +1,7 @@
 # Demo runbook
 
-For the workshop on Wednesday 2026-12-09, 2:45 pm, HH208. Three demos on study-buddy: Demo 1 (slide 19) and Demo 3
-(slide 38) run live; Demo 2 (slides 25 to 27) is screenshots and live pages. Each live demo has a backup recording that Chris records
+For the workshop on Wednesday 2026-12-09, 2:45 pm, HH208. Three demos on study-buddy: Demo 1 (slide 17) and Demo 3
+(slide 36) run live; Demo 2 (slides 23 to 25) is screenshots and live pages. Each live demo has a backup recording that Chris records
 himself the night before.
 
 The reset script checks out a tag, so this file is not in the folder during a demo. Read it on GitHub, or run
@@ -50,7 +50,7 @@ study-buddy's rules. Checked 2026-12-09: no hooks fired, no connectors, none of 
 subagents still show in the agent list; no setting hides them, and neither demo calls them. It allows `npm test` and
 local git commands without a prompt; edits, pushing and `gh pr create` still ask you first.
 
-## Demo 1: build the quiz page (slide 19, about 3 minutes)
+## Demo 1: build the quiz page (slide 17, about 3 minutes)
 
 **Reset:**
 
@@ -93,11 +93,11 @@ rehearsal added a "Start the Week 12 quiz" link on the home page that opens `/qu
 agent (the stop button, or Esc), run `git stash -u; git switch demo1-dry-run; npm run dev` in the Terminal panel and
 show the page the rehearsal built.
 
-## Demo 2: same request, no skill and two design skills (slides 25 to 27)
+## Demo 2: same request, no skill and two design skills (slides 23 to 25)
 
 Nothing runs live. The slide shows three screenshots: `deck2/assets/demo2-plain.png`, `deck2/assets/demo2-skill.png`
 and `deck2/assets/demo2-impeccable.png` (made with the Impeccable skill) from the
-agentic-lecture folder. Slide 26 shows the portfolio examples, and its link at the bottom opens all three live (examples/#portfolio). Slide 27 shows the exact prompts. To show the other pages live,
+agentic-lecture folder. Slide 24 shows the portfolio examples, and its link at the bottom opens all three live (examples/#portfolio). Slide 25 shows the exact prompts. To show the other pages live,
 open https://chris-buzz.github.io/agentic-development/examples/ in a browser tab before the talk and leave it open:
 each card links to its live page.
 
@@ -106,7 +106,7 @@ built-in skill turned off. The only difference was the design skill: Anthropic's
 official plugin marketplace), loaded into the second session. The exact commands are in
 `C:\VS Code Projects\study-buddy-demo2\prompts.md`.
 
-## Demo 3: issue #1 to a pull request (slide 38, about 5 minutes)
+## Demo 3: issue #1 to a pull request (slide 36, about 5 minutes)
 
 **Reset**, during the slides before it: stop `npm run dev` in the Terminal panel (Ctrl+C), then run
 
