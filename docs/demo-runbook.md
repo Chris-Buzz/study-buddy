@@ -33,14 +33,22 @@ The reset script checks out a tag, so this file is not in the folder during a de
 
 ## How the agent is started in every demo
 
-```powershell
-claude --setting-sources project,local
-```
+Everything runs in the Claude desktop app's Code tab. The reset and the web page run in the app's Terminal panel,
+opened in the study-buddy folder. The agent runs in a new Code session:
 
-`--setting-sources project,local` loads this project's settings and `.claude/settings.local.json`, which the reset
-script writes, and skips your user settings, hooks and plugins. That local file also tells Claude Code to skip your
-personal `~/.claude/CLAUDE.md` and `~/.claude/rules/`, and turns off auto memory, so the room sees only study-buddy's
-rules. It allows `npm test` and local git commands without a prompt; pushing and `gh pr create` still ask you first.
+1. New session, folder `C:\VS Code Projects\study-buddy`, **no worktree** (the reset and the branches work on this
+   folder itself).
+2. Model: Opus 5.5. Check that the permission mode under the message box shows the mode that asks before edits
+   (not Auto).
+3. Start a new session for each demo, after its reset, so it reads the fresh settings and starts with an empty
+   conversation.
+
+The reset writes `.claude/settings.local.json`, which the desktop app reads like any session would. It skips your
+personal `~/.claude/CLAUDE.md` and `~/.claude/rules/`, turns off auto memory, your hooks, your plugins, your own
+skills and the claude.ai connectors, and sets the permission mode to ask before edits, so the room sees only
+study-buddy's rules. Checked 2026-12-09: no hooks fired, no connectors, none of your skills listed. Your personal
+subagents still show in the agent list; no setting hides them, and neither demo calls them. It allows `npm test` and
+local git commands without a prompt; edits, pushing and `gh pr create` still ask you first.
 
 ## Demo 1: build the quiz page (slide 19, about 3 minutes)
 
@@ -78,11 +86,12 @@ If it shows a pick list instead of asking in text, pick the option that matches 
 - It writes `decks/week-12.json`, then a test file, then runs `npm test`. Point at the run: in the rehearsal, 28 tests
   passed, including the check that every quote is in the notes.
 
-**Open the page:** in a second terminal tab, `npm run dev`, then http://localhost:3000. The rehearsal added a
-"Start the Week 12 quiz" link on the home page that opens `/quiz.html`. Flip two cards.
+**Open the page:** in the app's Terminal panel, `npm run dev`, then http://localhost:3000 in the browser. The
+rehearsal added a "Start the Week 12 quiz" link on the home page that opens `/quiz.html`. Flip two cards.
 
 **Fallback:** past 3 minutes with no page, switch to the Demo 1 recording. If the recording also fails, stop the
-agent (Esc), run `git stash -u; git switch demo1-dry-run; npm run dev` and show the page the rehearsal built.
+agent (the stop button, or Esc), run `git stash -u; git switch demo1-dry-run; npm run dev` in the Terminal panel and
+show the page the rehearsal built.
 
 ## Demo 2: same request, no skill and two design skills (slides 25 to 27)
 
@@ -99,13 +108,14 @@ official plugin marketplace), loaded into the second session. The exact commands
 
 ## Demo 3: issue #1 to a pull request (slide 38, about 5 minutes)
 
-**Reset:**
+**Reset**, during the slides before it: stop `npm run dev` in the Terminal panel (Ctrl+C), then run
 
 ```powershell
 npm run demo:reset -- 3
 ```
 
-It ends with "Demo 3 is ready" and 18 passing tests. The quiz page shows "Score: NaN%" at
+and start a new Code session in study-buddy (no worktree). It ends with "Demo 3 is ready" and 18 passing tests.
+The quiz page shows "Score: NaN%" at
 http://localhost:3000/quiz.html?deck=week-13.
 
 **Show** issue #1 on GitHub for five seconds.
