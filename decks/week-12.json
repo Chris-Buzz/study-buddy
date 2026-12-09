@@ -1,0 +1,56 @@
+{
+  "title": "Week 12: Binary search",
+  "notes": "notes/week-12.md",
+  "cards": [
+    {
+      "question": "What does linear search do?",
+      "answer": "It checks every item from the front, one at a time.",
+      "quote": "Linear search checks every item from the front, one by one."
+    },
+    {
+      "question": "Which item does binary search look at first?",
+      "answer": "The middle item.",
+      "quote": "Binary search looks at the middle item first."
+    },
+    {
+      "question": "If the target is smaller than the middle item, where can it be?",
+      "answer": "Only in the left half.",
+      "quote": "If the target is smaller than the middle item, it can only be in the left half."
+    },
+    {
+      "question": "How much of the list does each check rule out?",
+      "answer": "Half of the items that are left.",
+      "quote": "Each check throws away half of the items that are left."
+    },
+    {
+      "question": "When does the loop keep going?",
+      "answer": "While low is less than or equal to high.",
+      "quote": "While low is less than or equal to high, set mid to the index halfway between them."
+    },
+    {
+      "question": "How does the number of checks grow with the list size?",
+      "answer": "With the logarithm of the size: O(log n).",
+      "quote": "The number of checks grows with the logarithm of the list size, written O(log n)."
+    },
+    {
+      "question": "At most how many checks does a sorted list of a million items need?",
+      "answer": "20.",
+      "quote": "A sorted list of a million items needs at most 20 checks."
+    },
+    {
+      "question": "What must be true of the list before you use binary search?",
+      "answer": "It must be sorted.",
+      "quote": "The list must be sorted first, or the halves mean nothing."
+    },
+    {
+      "question": "Why does binary search suit arrays but not linked lists?",
+      "answer": "It needs to jump straight to any index.",
+      "quote": "You must be able to jump straight to any index, which arrays allow and linked lists do not."
+    },
+    {
+      "question": "How do you compute the middle index without overflow?",
+      "answer": "low + (high - low) / 2",
+      "quote": "In languages with fixed-size integers, (low + high) / 2 can overflow, so write low + (high - low) / 2 instead."
+    }
+  ]
+}

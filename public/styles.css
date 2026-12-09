@@ -76,3 +76,165 @@ h1 {
   color: var(--accent);
   font-weight: 700;
 }
+
+h2 {
+  margin: 56px 0 16px;
+  font-size: 28px;
+}
+
+/* The list of decks on the home page, one row per deck. */
+.decks {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--line);
+}
+
+.decks li {
+  display: flex;
+  justify-content: space-between;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.decks a {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.decks span {
+  color: var(--muted);
+}
+
+/* The quiz page: deck title, progress, one card and the answer buttons, all centred. */
+.quiz {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.quiz-title {
+  margin: 0;
+  font-weight: 700;
+}
+
+.quiz-progress {
+  margin: 4px 0 32px;
+  color: var(--muted);
+}
+
+.quiz-error {
+  color: var(--accent);
+}
+
+/* A card is two faces stacked in one spot; .flipped turns it over with a 3D rotation (300 ms, ease-out). */
+.card {
+  position: relative;
+  width: 100%;
+  min-height: 320px;
+  padding: 0;
+  border: none;
+  background: none;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  perspective: 1200px;
+}
+
+.card-face {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 40px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--paper);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.08);
+  backface-visibility: hidden;
+  transition: transform 300ms ease-out;
+}
+
+.card-back {
+  transform: rotateY(180deg);
+}
+
+.card.flipped .card-front {
+  transform: rotateY(-180deg);
+}
+
+.card.flipped .card-back {
+  transform: rotateY(0deg);
+}
+
+.card-question,
+.card-answer {
+  margin: 0;
+  font-size: 32px;
+  font-weight: 650;
+  line-height: 1.25;
+}
+
+.card-hint {
+  margin: 24px 0 0;
+  color: var(--muted);
+  font-size: 16px;
+}
+
+/* The quoted line of the notes, under the answer. */
+.card-quote {
+  margin: 24px 0 0;
+  padding-left: 16px;
+  border-left: 3px solid var(--accent);
+  color: var(--muted);
+  font-size: 18px;
+  text-align: left;
+}
+
+.quiz-actions {
+  display: flex;
+  gap: 16px;
+  margin-top: 32px;
+}
+
+/* Buttons: orange for the main action, outlined for the other one. */
+.button {
+  padding: 14px 28px;
+  border-radius: 999px;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.button-primary {
+  border: 2px solid var(--accent);
+  background: var(--accent);
+  color: var(--paper);
+}
+
+.button-secondary {
+  border: 2px solid var(--line);
+  background: var(--paper);
+  color: var(--ink);
+}
+
+/* The score at the end of a deck. */
+.score {
+  margin: 32px 0 8px;
+  font-size: 72px;
+  font-weight: 750;
+  letter-spacing: -0.02em;
+}
+
+.score-detail {
+  margin: 0 0 32px;
+  color: var(--muted);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card-face {
+    transition: none;
+  }
+}
