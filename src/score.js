@@ -7,6 +7,11 @@ const PERCENT_SCALE = 100;
 
 /** Returns the share of cards answered right as a whole-number percent. Called by src/quiz.js when a deck ends. */
 export function scorePercent(correct, total) {
+  // A deck with no cards has nothing to score, and 0 / 0 would be NaN, so it scores 0.
+  if (total === 0) {
+    return 0;
+  }
+
   // Divide right answers by cards seen to get a fraction from 0 to 1.
   const fraction = correct / total;
 
