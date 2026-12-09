@@ -1,7 +1,7 @@
 # Demo runbook
 
 For the workshop on Wednesday 2026-12-09, 2:45 pm, HH208. Three demos on study-buddy: Demo 1 (slide 17) and Demo 3
-(slide 36) run live; Demo 2 (slides 23 to 25) is screenshots and live pages. Each live demo has a backup recording that Chris records
+(slide 35) run live; Demo 2 (slides 23 to 25) is screenshots and live pages. Each live demo has a backup recording that Chris records
 himself the night before.
 
 The reset script checks out a tag, so this file is not in the folder during a demo. Read it on GitHub, or run
@@ -106,7 +106,7 @@ built-in skill turned off. The only difference was the design skill: Anthropic's
 official plugin marketplace), loaded into the second session. The exact commands are in
 `C:\VS Code Projects\study-buddy-demo2\prompts.md`.
 
-## Demo 3: issue #1 to a pull request (slide 36, about 5 minutes)
+## Demo 3: issue #1 to a pull request (slide 35, about 5 minutes)
 
 **Reset**, during the slides before it: stop `npm run dev` in the Terminal panel (Ctrl+C), then run
 
