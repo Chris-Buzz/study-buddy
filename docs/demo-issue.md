@@ -1,13 +1,3 @@
-# GitHub issue #1
-
-Chris opens this issue on `Chris-Buzz/study-buddy` himself. Copy the title and the body below.
-
-## Title
-
-Score shows NaN when a deck has no cards
-
-## Body
-
 **What happens**
 
 1. Run `npm run dev`.
