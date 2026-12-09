@@ -1,0 +1,16 @@
+{
+  "name": "study-buddy",
+  "version": "1.0.0",
+  "description": "Turns lecture notes into quiz cards.",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node server.js",
+    "test": "node --test",
+    "demo:reset": "node scripts/demo-reset.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "license": "MIT"
+}

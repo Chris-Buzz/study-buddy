@@ -1,0 +1,10 @@
+{
+  "note": "Made-up students for the workshop demo. None of these people exist.",
+  "students": [
+    { "name": "Avery Lindqvist", "email": "avery.lindqvist@students.example" },
+    { "name": "Marcus Oyelaran", "email": "marcus.oyelaran@students.example" },
+    { "name": "Priya Raghunathan", "email": "priya.raghunathan@students.example" },
+    { "name": "Tomas Ferreira-Holm", "email": "tomas.ferreira-holm@students.example" },
+    { "name": "Jun Okabe", "email": "jun.okabe@students.example" }
+  ]
+}
