@@ -18,3 +18,7 @@ test('no card right is 0', () => {
 test('two of three right rounds to 67', () => {
   assert.equal(scorePercent(2, 3), 67);
 });
+
+test('score is 0 when the deck has no cards', () => {
+  assert.equal(scorePercent(0, 0), 0);
+});
