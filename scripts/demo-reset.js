@@ -46,10 +46,12 @@ function presenterSkillsOff(userClaudeDir) {
   if (!existsSync(skillsDir)) {
     return {};
   }
-  // Each skill is a folder; list the folder names and hide each one with the skillOverrides setting
+  // Each skill is a folder or a link to one; list their names (skipping hidden ones such as .trash) and hide each
+  // with the skillOverrides setting
   const skillNames = readdirSync(skillsDir, { withFileTypes: true })
-    .filter((entry) => entry.isDirectory())
-    .map((entry) => entry.name);
+    .filter((entry) => entry.isDirectory() || entry.isSymbolicLink())
+    .map((entry) => entry.name)
+    .filter((name) => !name.startsWith('.'));
   return Object.fromEntries(skillNames.map((name) => [name, 'off']));
 }
 
