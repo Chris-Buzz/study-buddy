@@ -121,13 +121,18 @@ Work on issue 1 by following process/fix-issue.md.
 1. It reads `process/fix-issue.md`, runs `gh issue view 1`, reads `src/score.js`, `src/quiz.js` and the tests.
 2. It posts a plan and stops: one test in `tests/score.test.js` ("score is 0 when the deck has no cards"), a fix in
    `src/score.js` only. Read it out and say "Approved. Go ahead."
-3. It creates `fix/issue-1`, adds the test and runs `npm test`: 18 pass, 1 fails with `NaN !== 0`. Point here.
+3. It creates `fix/issue-1`, then asks to edit `tests/score.test.js`. Choose "Yes, allow all edits during this
+   session" once, so the fix does not ask again; it fits the slide before (ask-first while it changes code). It adds
+   the test and runs `npm test`: 18 pass, 1 fails with `NaN !== 0`. Point here.
 4. It adds three lines to `scorePercent` (return 0 when there are no cards) and runs `npm test`: 19 pass.
 5. It starts the `blind-reviewer` subagent with only the issue text and the staged diff. Point here. In the
    rehearsal it found nothing.
 6. It commits, then asks to push and to run `gh pr create`. Approve both: these are the two prompts that put
    something on GitHub.
 7. Open the pull request link it prints and scroll the diff.
+
+Dry run with push and pull request, 2026-12-09 at 1:35 pm: 22 s to the plan, about 60 s from approval to the pull
+request link (pull request #2, closed without merging, branch deleted). Today's live pull request will be #3.
 
 **Fallback:** the moment anything stalls for more than 20 seconds, say "here's the same run from last night" and
 switch to the Demo 3 recording.
