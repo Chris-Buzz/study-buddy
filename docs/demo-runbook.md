@@ -1,7 +1,7 @@
 # Demo runbook
 
-For the workshop on Wednesday 2026-12-09, 2:45 pm, HH208. Three demos on study-buddy: Demo 1 (slide 14) and Demo 3
-(slide 30) run live; Demo 2 (slide 19) is two screenshots. Each live demo has a backup recording that Chris records
+For the workshop on Wednesday 2026-12-09, 2:45 pm, HH208. Three demos on study-buddy: Demo 1 (slide 19) and Demo 3
+(slide 38) run live; Demo 2 (slides 25 to 27) is screenshots and live pages. Each live demo has a backup recording that Chris records
 himself the night before.
 
 The reset script checks out a tag, so this file is not in the folder during a demo. Read it on GitHub, or run
@@ -42,7 +42,7 @@ script writes, and skips your user settings, hooks and plugins. That local file 
 personal `~/.claude/CLAUDE.md` and `~/.claude/rules/`, and turns off auto memory, so the room sees only study-buddy's
 rules. It allows `npm test` and local git commands without a prompt; pushing and `gh pr create` still ask you first.
 
-## Demo 1: build the quiz page (slide 14, about 3 minutes)
+## Demo 1: build the quiz page (slide 19, about 3 minutes)
 
 **Reset:**
 
@@ -84,18 +84,20 @@ If it shows a pick list instead of asking in text, pick the option that matches 
 **Fallback:** past 3 minutes with no page, switch to the Demo 1 recording. If the recording also fails, stop the
 agent (Esc), run `git stash -u; git switch demo1-dry-run; npm run dev` and show the page the rehearsal built.
 
-## Demo 2: same request, with and without a design skill (slide 19)
+## Demo 2: same request, no skill and two design skills (slides 25 to 27)
 
-Nothing runs live. The slide shows `deck2/assets/demo2-plain.png` and `deck2/assets/demo2-skill.png` from the
-agentic-lecture folder. To scroll the right-hand page live, open
-`C:\VS Code Projects\study-buddy-demo2\skill\index.html` in the browser before the talk and leave the tab open.
+Nothing runs live. The slide shows three screenshots: `deck2/assets/demo2-plain.png`, `deck2/assets/demo2-skill.png`
+and `deck2/assets/demo2-impeccable.png` (made with the Impeccable skill) from the
+agentic-lecture folder. Slide 26 shows the portfolio example and slide 27 the exact prompts. To show the pages live,
+open https://chris-buzz.github.io/agentic-development/examples/ in a browser tab before the talk and leave it open:
+each card links to its live page.
 
 Both pages came from the same sentence, the same model (Claude Opus 5.5) and the same clean session, with every
 built-in skill turned off. The only difference was the design skill: Anthropic's `frontend-design` skill (from the
 official plugin marketplace), loaded into the second session. The exact commands are in
 `C:\VS Code Projects\study-buddy-demo2\prompts.md`.
 
-## Demo 3: issue #1 to a pull request (slide 30, about 5 minutes)
+## Demo 3: issue #1 to a pull request (slide 38, about 5 minutes)
 
 **Reset:**
 
