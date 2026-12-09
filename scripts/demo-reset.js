@@ -8,7 +8,7 @@
  * The full demo steps are in docs/demo-runbook.md on the main branch: git show main:docs/demo-runbook.md
  */
 import { execFileSync } from 'node:child_process';
-import { copyFileSync, existsSync, writeFileSync } from 'node:fs';
+import { copyFileSync, existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { homedir } from 'node:os';
 import { fileURLToPath } from 'node:url';
 
@@ -29,9 +29,34 @@ function git(...args) {
   return execFileSync('git', args, { cwd: ROOT_DIR, encoding: 'utf8' }).trim();
 }
 
+/** Returns the presenter's enabled plugins from ~/.claude/settings.json, each set to false, or {} if there is none. */
+function presenterPluginsOff(userClaudeDir) {
+  const userSettingsPath = `${userClaudeDir}/settings.json`;
+  if (!existsSync(userSettingsPath)) {
+    return {};
+  }
+  // Read the user settings and map every plugin id it lists to false, the value that turns a plugin off
+  const enabled = JSON.parse(readFileSync(userSettingsPath, 'utf8')).enabledPlugins ?? {};
+  return Object.fromEntries(Object.keys(enabled).map((pluginId) => [pluginId, false]));
+}
+
+/** Returns the presenter's own skills from ~/.claude/skills, each set to "off" so the agent cannot pick them. */
+function presenterSkillsOff(userClaudeDir) {
+  const skillsDir = `${userClaudeDir}/skills`;
+  if (!existsSync(skillsDir)) {
+    return {};
+  }
+  // Each skill is a folder; list the folder names and hide each one with the skillOverrides setting
+  const skillNames = readdirSync(skillsDir, { withFileTypes: true })
+    .filter((entry) => entry.isDirectory())
+    .map((entry) => entry.name);
+  return Object.fromEntries(skillNames.map((name) => [name, 'off']));
+}
+
 /**
- * Writes .claude/settings.local.json (ignored by git) so `claude --setting-sources project,local` sees only this
- * project's rules: it skips the presenter's personal CLAUDE.md and rules folder and turns off auto memory.
+ * Writes .claude/settings.local.json (ignored by git) so a session started in this folder, from the Claude desktop
+ * app or from `claude` in a terminal, sees only this project: it skips the presenter's personal CLAUDE.md, rules,
+ * hooks, plugins, skills and claude.ai connectors, turns off auto memory, and asks before edits and other commands.
  */
 function writeCleanSessionSettings() {
   // Build the presenter's own instruction paths from the home folder, with forward slashes as Claude Code expects.
@@ -39,9 +64,16 @@ function writeCleanSessionSettings() {
   const settings = {
     claudeMdExcludes: [`${userClaudeDir}/CLAUDE.md`, `${userClaudeDir}/rules/**`],
     autoMemoryEnabled: false,
+    // Local settings win over user settings, so these switch off what the presenter's own setup would add
+    disableAllHooks: true,
+    disableClaudeAiConnectors: true,
+    enabledPlugins: presenterPluginsOff(userClaudeDir),
+    skillOverrides: presenterSkillsOff(userClaudeDir),
     // Commands that change nothing outside this folder run without a prompt; pushing and opening a pull request
     // still ask first, so the presenter approves anything that reaches GitHub.
     permissions: {
+      // "default" asks before each edit, so the room sees the approval step even if the presenter uses auto mode
+      defaultMode: 'default',
       allow: [
         'Bash(npm test)',
         'Bash(npm test:*)',
@@ -103,7 +135,7 @@ function resetDemo() {
   // Show the start state: the branch, the tag, and a test run.
   console.log(`Demo ${demoNumber} is ready: branch ${start.branch} at ${start.tag} (${start.summary}).`);
   execFileSync(process.execPath, ['--test'], { cwd: ROOT_DIR, stdio: 'inherit' });
-  console.log('Start the agent with: claude --setting-sources project,local');
+  console.log('Start a new Claude Code session in this folder (desktop app: no worktree), or run: claude');
 }
 
 resetDemo();
